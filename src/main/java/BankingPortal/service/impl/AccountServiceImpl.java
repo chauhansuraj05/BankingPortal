@@ -18,6 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
+import BankingPortal.enums.AccountStatus;
+import BankingPortal.exception.BadRequestException;
+
 @Service
 public class AccountServiceImpl implements AccountService {
 
@@ -117,5 +120,35 @@ public class AccountServiceImpl implements AccountService {
                 account.getStatus(),
                 account.getCreatedAt()
         );
+    }
+
+    @Override
+    @Transactional
+    public void closeAccount(String accountNumber, String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
+
+        Account account = accountRepository
+                .findByAccountNumberAndUser(accountNumber, user)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Account not found"));
+
+        if (account.getStatus() != AccountStatus.ACTIVE) {
+            throw new BadRequestException(
+                    "Only active accounts can be closed"
+            );
+        }
+
+        if (account.getBalance().compareTo(BigDecimal.ZERO) != 0) {
+            throw new BadRequestException(
+                    "Account cannot be closed because balance is not zero"
+            );
+        }
+
+        account.setStatus(AccountStatus.CLOSED);
+
+        accountRepository.save(account);
     }
 }

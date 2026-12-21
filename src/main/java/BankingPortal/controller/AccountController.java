@@ -61,4 +61,17 @@ public class AccountController {
 
         return ResponseEntity.ok(response);
     }
+
+    @PatchMapping("/{accountNumber}/close")
+    public ResponseEntity<String> closeAccount(
+            @PathVariable String accountNumber,
+            Authentication authentication) {
+
+        accountService.closeAccount(
+                accountNumber,
+                authentication.getName()
+        );
+
+        return ResponseEntity.ok("Bank account closed successfully");
+    }
 }
