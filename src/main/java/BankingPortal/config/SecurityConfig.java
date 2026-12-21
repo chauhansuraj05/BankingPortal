@@ -53,9 +53,12 @@ public class SecurityConfig {
                                 "/actuator/health/**"
                         ).permitAll()
 
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                        .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
+
                         .anyRequest().authenticated()
                 )
-
 
                 .addFilterBefore(
                 jwtAuthenticationFilter,
