@@ -1,7 +1,10 @@
+
 package BankingPortal.service;
 
 import BankingPortal.dto.AccountRequest;
 import BankingPortal.dto.AccountResponse;
+
+import java.util.List;
 
 public interface AccountService {
 
@@ -9,4 +12,6 @@ public interface AccountService {
             AccountRequest request,
             String email
     );
+
+    List<AccountResponse> getMyAccounts(String email);
 }

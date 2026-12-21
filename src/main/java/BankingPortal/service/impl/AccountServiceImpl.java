@@ -1,3 +1,4 @@
+
 package BankingPortal.service.impl;
 
 import BankingPortal.dto.AccountRequest;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 public class AccountServiceImpl implements AccountService {
@@ -68,5 +70,27 @@ public class AccountServiceImpl implements AccountService {
                 savedAccount.getStatus(),
                 savedAccount.getCreatedAt()
         );
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AccountResponse> getMyAccounts(String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
+
+        List<Account> accounts = accountRepository.findByUser(user);
+
+        return accounts.stream()
+                .map(account -> new AccountResponse(
+                        account.getId(),
+                        account.getAccountNumber(),
+                        account.getAccountType(),
+                        account.getBalance(),
+                        account.getStatus(),
+                        account.getCreatedAt()
+                ))
+                .toList();
     }
 }
