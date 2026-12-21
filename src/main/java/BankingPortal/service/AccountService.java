@@ -5,6 +5,7 @@ import BankingPortal.dto.AccountRequest;
 import BankingPortal.dto.AccountResponse;
 
 import java.util.List;
+import BankingPortal.dto.DepositRequest;
 
 public interface AccountService {
 
@@ -18,4 +19,10 @@ public interface AccountService {
     AccountResponse getAccountByNumber(String accountNumber, String email);
 
     void closeAccount(String accountNumber, String email);
+
+    AccountResponse depositMoney(
+            String accountNumber,
+            DepositRequest request,
+            String email
+    );
 }
