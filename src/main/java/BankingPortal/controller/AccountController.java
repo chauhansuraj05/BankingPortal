@@ -48,4 +48,17 @@ public class AccountController {
 
         return ResponseEntity.ok(accounts);
     }
+
+    @GetMapping("/{accountNumber}")
+    public ResponseEntity<AccountResponse> getAccountByNumber(
+            @PathVariable String accountNumber,
+            Authentication authentication) {
+
+        AccountResponse response = accountService.getAccountByNumber(
+                accountNumber,
+                authentication.getName()
+        );
+
+        return ResponseEntity.ok(response);
+    }
 }

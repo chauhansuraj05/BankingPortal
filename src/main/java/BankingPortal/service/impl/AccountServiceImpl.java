@@ -93,4 +93,29 @@ public class AccountServiceImpl implements AccountService {
                 ))
                 .toList();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public AccountResponse getAccountByNumber(
+            String accountNumber,
+            String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
+
+        Account account = accountRepository
+                .findByAccountNumberAndUser(accountNumber, user)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Account not found"));
+
+        return new AccountResponse(
+                account.getId(),
+                account.getAccountNumber(),
+                account.getAccountType(),
+                account.getBalance(),
+                account.getStatus(),
+                account.getCreatedAt()
+        );
+    }
 }

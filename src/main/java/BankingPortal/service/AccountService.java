@@ -14,4 +14,6 @@ public interface AccountService {
     );
 
     List<AccountResponse> getMyAccounts(String email);
+
+    AccountResponse getAccountByNumber(String accountNumber, String email);
 }
