@@ -1,4 +1,4 @@
-package BankingPortal.service;
+package BankingPortal.service.impl;
 
 import BankingPortal.dto.RegisterRequest;
 import BankingPortal.dto.UserResponse;
