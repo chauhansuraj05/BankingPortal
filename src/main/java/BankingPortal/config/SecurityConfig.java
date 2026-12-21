@@ -53,6 +53,8 @@ public class SecurityConfig {
                                 "/actuator/health/**"
                         ).permitAll()
 
+                        .requestMatchers("/error").permitAll()
+
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
                         .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
