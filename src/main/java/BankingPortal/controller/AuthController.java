@@ -59,4 +59,9 @@ public class AuthController {
                 "Welcome, " + authentication.getName()
         );
     }
+
+    @GetMapping("/customer-test")
+    public ResponseEntity<String> customerTest() {
+        return ResponseEntity.ok("Customer access granted");
+    }
 }
